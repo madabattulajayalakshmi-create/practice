@@ -1,0 +1,34 @@
+# Visual Studio / .NET
+.vs/
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Build outputs
+**/bin/
+**/obj/
+out/
+publish/
+*.exe
+*.dll
+*.pdb
+
+# NuGet
+packages/
+*.nupkg
+.nuget/
+
+# IDEs
+.idea/
+
+# Logs, DB, OS
+*.log
+*.db
+*.dbmdl
+Thumbs.db
+.DS_Store
+
+# Sensitive / local settings
+appsettings.Development.json
