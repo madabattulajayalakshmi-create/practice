@@ -10,9 +10,9 @@ using System.Threading.Tasks;
 namespace MyApp.Application.Quiries.Employees
 {
     public class GetAllEmployeesQueryHandler(IEmployeeRepository employeeRepository)
-       : IRequestHandler<GetAllEmployeesQuery, IEnumerable<EmployeeEntity>>
+       : IRequestHandler<GetAllEmployeesQuery, IEnumerable<Employee>>
     {
-        public async Task<IEnumerable<EmployeeEntity>> Handle(GetAllEmployeesQuery request, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Employee>> Handle(GetAllEmployeesQuery request, CancellationToken cancellationToken)
         {
             return await employeeRepository.GetEmployees();
         }

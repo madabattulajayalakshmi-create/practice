@@ -11,7 +11,7 @@ namespace MyApp.Application.Quiries.Employees
 {
  
 
-    public record GetEmployeeByNameQuery(string name) : IRequest<EmployeeEntity>;
+    public record GetEmployeeByNameQuery(string name) : IRequest<Employee>;
 
     
 }

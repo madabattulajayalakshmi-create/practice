@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Quiries.Employees
 {
-    public record GetEmployeeByIdQuery(Guid EmployeeId) : IRequest<EmployeeEntity>;
+    public record GetEmployeeByIdQuery(Guid EmployeeId) : IRequest<Employee>;
 
    
 }

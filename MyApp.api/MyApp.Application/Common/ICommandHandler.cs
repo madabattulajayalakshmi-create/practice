@@ -6,9 +6,10 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Common
 {
-    public interface ICommandHandler<TCommand> where TCommand : ICommand
+    public interface ICommandHandler<TCommand, TResult>
+        where TCommand : ICommand<TResult>
     {
-        Task HandleAsync(TCommand command);
+        Task<TResult> HandleAsync(TCommand command);
     }
 
 

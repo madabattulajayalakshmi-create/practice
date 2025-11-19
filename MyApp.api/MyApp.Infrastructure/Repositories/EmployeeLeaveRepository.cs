@@ -3,11 +3,6 @@ using MyApp.Core.Entities;
 using MyApp.Core.Enums;
 using MyApp.Core.Interfaces;
 using MyApp.Infrastructure.Data;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace MyApp.Infrastructure.Repositories
 {
@@ -22,7 +17,7 @@ namespace MyApp.Infrastructure.Repositories
 
    
 
-        // Get leaves for a specific employee
+    
         public async Task<IEnumerable<EmployeeLeaveEntity>> GetLeavesByEmployeeIdAsync(Guid employeeId)
         {
             return await dbContext.EmployeeLeaves
@@ -78,7 +73,6 @@ namespace MyApp.Infrastructure.Repositories
             if (existingLeave == null)
                 return null;
 
-            // ✅ Only update the status field
             existingLeave.Status = (EmployeeLeaveStatus?)status;
 
             await dbContext.SaveChangesAsync();

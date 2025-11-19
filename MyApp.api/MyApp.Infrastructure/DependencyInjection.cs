@@ -1,9 +1,14 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using MyApp.Application.Common;
-using MyApp.Application.Companies.Commands;
-using MyApp.Application.Companies.Handlers;
-using MyApp.Application.Companies.Queries;
+using MyApp.Application.Employees.Commands;
+using MyApp.Application.Employees.Handlers;
+using MyApp.Application.Events.commands;
+using MyApp.Application.Events.Handlers;
+using MyApp.Application.Events.Queiry;
+using MyApp.Application.Events.QueryHandlers;
+using MyApp.Application.Events.Quiries;
+using MyApp.Core.DTOs.Events;
 using MyApp.Core.Entities;
 using MyApp.Core.Interfaces;
 using MyApp.Infrastructure.Data;
@@ -17,28 +22,23 @@ namespace MyApp.Application
         {
             services.AddDbContext<AppDbContext>(options =>
             {
-                options.UseSqlServer("Server=;Database=master;User Id=sa;Password=Appleipod@123;TrustServerCertificate=True;MultipleActiveResultSets=true");
+                options.UseSqlServer("Server=192.168.29.168;Database=master;User Id=sa;Password=Appleipod@123;TrustServerCertificate=True;MultipleActiveResultSets=true");
             }
             );
 
-            services.AddScoped<ICompanyRepository, CompanyRepository>();
             services.AddScoped<IEmployeeRepository, EmployeeRepository>();
             services.AddScoped<IEmployeeLeaveRepository, EmployeeLeaveRepository>();
-            services.AddScoped<IEmailRepository, EmailRepository>();
-            services.AddScoped<ISampleRepository, SampleRepository>();
+            services.AddScoped<IEventRepository, EventRepository>();
 
             services.AddScoped<Dispatcher>();
 
-            services.AddScoped<ICommandHandler<DeleteCompanyCommand>, DeleteCompanyHandler>();
-            services.AddScoped<ICommandHandler<UpdateCompanyCommand>, UpdateCompanyHandler>();
-            services.AddScoped<IQueryHandler<GetAllManagersQuery, IEnumerable<Manager>>, GetAllManagersHandler>();
-            services.AddScoped<ICommandHandler<CreateCompanyCommand>, CreateCompanyHandler>();
-            services.AddScoped<IQueryHandler<GetCompanyByIdQuery, Company?>, GetCompanyByIdHandler>();
-            services.AddScoped<IQueryHandler<GetAllCompanyQuery, IEnumerable<Company>>, GetAllCompanyHandler>();
-            services.AddScoped<ICommandHandler<CreateCompanyWithManagerCommand>, CreateCompanyWithManagerHandler>();
-            services.AddScoped<ICommandHandler<CreateManagerCommand>, CreateManagerHandler>();
-            services.AddScoped<ICommandHandler<PatchCompanyCommand>, PatchCompanyHandler>();
-
+            services.AddScoped<ICommandHandler<AddEmployeeCommand, Employee>, AddEmployeeCommandHandler>();
+            services.AddScoped<ICommandHandler<DeleteEmployeeCommand, bool>, DeleteEmployeeHandler>();
+            services.AddScoped<IQueryHandler<GetEventDetailsQuery, EventDetailsDto>, GetEventDetailsHandler>();
+            services.AddScoped<ICommandHandler<CreateEventCommand, Event>, CreateEventHandler>();
+            services.AddScoped<IQueryHandler<GetAllEventsQuery, List<Event>>, GetAllEventsHandler>();
+            services.AddScoped<ICommandHandler<RegisterEmployeeCommand, bool>, RegisterEmployeeHandler>();
+            services.AddScoped<ICommandHandler<MarkAttendanceCommand, bool>, MarkAttendanceHandler>();
             return services;
         }
     }

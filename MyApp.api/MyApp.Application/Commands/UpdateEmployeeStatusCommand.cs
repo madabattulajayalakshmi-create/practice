@@ -12,11 +12,11 @@ namespace MyApp.Application.Commands
 {
 
     public record UpdateEmployeeStatusCommand(Guid EmployeeId, EmployeeStatus employeeStatus)
-     : IRequest<EmployeeEntity>;
+     : IRequest<Employee>;
     public class UpdateEmployeeStatusCommandHandler(IEmployeeRepository employeeRepository)
-        : IRequestHandler<UpdateEmployeeStatusCommand, EmployeeEntity>
+        : IRequestHandler<UpdateEmployeeStatusCommand, Employee>
     {
-        public async Task<EmployeeEntity> Handle(UpdateEmployeeStatusCommand request, CancellationToken cancellationToken)
+        public async Task<Employee> Handle(UpdateEmployeeStatusCommand request, CancellationToken cancellationToken)
         {
             return await employeeRepository.UpdateEmployeeStatusAsync(request.EmployeeId, request.employeeStatus);
         }

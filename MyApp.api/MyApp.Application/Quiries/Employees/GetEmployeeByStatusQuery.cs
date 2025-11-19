@@ -10,6 +10,6 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Quiries.Employees
 {
-  public  record GetEmployeeByStatusQuery(string Status) : IRequest<EmployeeEntity>;
+  public  record GetEmployeeByStatusQuery(string Status) : IRequest<Employee>;
 
 }

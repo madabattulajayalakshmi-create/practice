@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Common
 {
-    public interface ICommand
+    public interface ICommand<TResult>
     {
     }
 }

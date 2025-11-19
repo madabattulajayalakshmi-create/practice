@@ -1,34 +1,44 @@
 # Visual Studio / .NET
 .vs/
 .vscode/
-*.suo
 *.user
+*.suo
 *.userosscache
 *.sln.docstates
 
-# Build outputs
-**/bin/
-**/obj/
-out/
-publish/
-*.exe
-*.dll
-*.pdb
+# Build results
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
 
 # NuGet
 packages/
 *.nupkg
 .nuget/
 
-# IDEs
-.idea/
-
-# Logs, DB, OS
-*.log
+# EF Core DB / caches / snapshots you don't want in source control
 *.db
-*.dbmdl
-Thumbs.db
-.DS_Store
+*.db-journal
 
-# Sensitive / local settings
-appsettings.Development.json
+# Rider / JetBrains
+.idea/
+*.iml
+
+# Resharper
+_ReSharper*/
+*.DotSettings.user
+
+# VS Code
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Others
+*.cache
+*.vsix

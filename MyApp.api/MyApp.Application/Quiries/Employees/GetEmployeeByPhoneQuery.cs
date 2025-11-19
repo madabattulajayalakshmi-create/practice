@@ -12,7 +12,7 @@ namespace MyApp.Application.Quiries.Employees
 
 
 
-    public record GetEmployeeByPhoneQuery(string phone) : IRequest<IEnumerable<EmployeeEntity>>;
+    public record GetEmployeeByPhoneQuery(string phone) : IRequest<IEnumerable<Employee>>;
 
     
 }

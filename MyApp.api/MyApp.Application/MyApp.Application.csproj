@@ -16,8 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Commands\Companies\" />
-    <Folder Include="Quiries\NewFolder\" />
+    <Folder Include="Employees\Quiries\" />
   </ItemGroup>
 
 </Project>

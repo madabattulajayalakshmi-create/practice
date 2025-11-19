@@ -1,9 +1,8 @@
 ﻿using MediatR;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyApp.Application.Commands;
-using MyApp.Application.Quiries;
+using MyApp.Application.Common;
+using MyApp.Application.Employees.Commands;
 using MyApp.Application.Quiries.Employees;
 using MyApp.Core.DTOs.Employee;
 using MyApp.Core.Entities;
@@ -22,12 +21,16 @@ namespace MyApp.Api.Controllers
 
         private readonly ILogger<EmployeesController> _logger;
 
-        public EmployeesController(ISender sender, ILogger<EmployeesController> logger)
+        private readonly Dispatcher _dispatcher;
+
+        public EmployeesController(ISender sender, ILogger<EmployeesController> logger, Dispatcher dispatcher)
         
         {
             _sender = sender;
 
             _logger = logger;
+
+            _dispatcher = dispatcher;
         }
 
 
@@ -35,8 +38,10 @@ namespace MyApp.Api.Controllers
         [HttpPost("")]
         public async Task<IActionResult> AddEmployeeAsync([FromBody] AddEmployeeDto employee)
         {
-            var result = await _sender.Send(new AddEmployeeCommand(employee));
-            return Ok(result);
+            var command = new AddEmployeeCommand(employee);
+            var result = await _dispatcher.DispatchAsync(command);
+            return Ok(result); // returns the created EmployeeEntity
+
         }
 
         [HttpGet("")]
@@ -90,7 +95,7 @@ namespace MyApp.Api.Controllers
 
 
         [HttpPut("{employeeId}")]
-        public async Task<IActionResult> UpdateEmployeeAsync([FromRoute] Guid employeeId, [FromBody] EmployeeEntity employee)
+        public async Task<IActionResult> UpdateEmployeeAsync([FromRoute] Guid employeeId, [FromBody] Employee employee)
         {
             var result = await _sender.Send(new UpdateEmployeeCommand(employeeId, employee));
             return Ok(result);
@@ -108,8 +113,11 @@ namespace MyApp.Api.Controllers
         [HttpDelete("{employeeId}")]
         public async Task<IActionResult> DeleteEmployeeAsync([FromRoute] Guid employeeId)
         {
-            var result = await _sender.Send(new DeleteEmployeeCommand(employeeId));
-            return Ok(result);
+            var command = new DeleteEmployeeCommand(employeeId);
+            var result = await _dispatcher.DispatchAsync(command);
+            if (!result) return NotFound();
+            return Ok("Employee deleted successfully.");
+
         }
     }
 

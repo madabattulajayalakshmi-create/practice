@@ -14,8 +14,11 @@ namespace MyApp.Infrastructure.Data
         {
         }
 
-        public DbSet<EmployeeEntity> Employees{ get; set; }
+        public DbSet<Employee> Employees{ get; set; }
         public DbSet<EmployeeLeaveEntity> EmployeeLeaves { get; set; }
+        public DbSet<Event> Events { get; set; }
+        public DbSet<EventAttendance> EventAttendances { get; set; }
+
         public DbSet<Sample> Samples => Set<Sample>();
         public DbSet<SampleVersion> SampleVersions => Set<SampleVersion>();
         public DbSet<Company> Companies { get; set; }
@@ -31,19 +34,21 @@ namespace MyApp.Infrastructure.Data
         public DbSet<EmailArchive> EmailArchives { get; set; }
         public object EmailAttachment { get; internal set; }
 
+
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
-
             // Employee-Leave relationship
-            modelBuilder.Entity<EmployeeEntity>()
+            modelBuilder.Entity<Employee>()
                 .HasMany(e => e.Leaves)
                 .WithOne(l => l.Employee)
                 .HasForeignKey(l => l.EmployeeId)
                 .OnDelete(DeleteBehavior.Cascade);
 
             // Store enums as strings instead of ints
-            modelBuilder.Entity<EmployeeEntity>()
+            modelBuilder.Entity<Employee>()
                 .Property(e => e.Status)
                 .HasConversion<string>();
 
@@ -51,16 +56,36 @@ namespace MyApp.Infrastructure.Data
                 .Property(l => l.LeaveType)
                 .HasConversion<string>();
 
-
             modelBuilder.Entity<EmployeeLeaveEntity>()
                 .Property(l => l.Status)
                 .HasConversion<string>();
-            modelBuilder.Entity<EmailTemplate>()
-         .HasMany(t => t.Versions)
-         .WithOne(v => v.Template)
-         .HasForeignKey(v => v.TemplateId);
+
+            // Event-Attendance relationship
+            modelBuilder.Entity<Event>()
+                .HasMany(e => e.Attendances)
+                .WithOne(a => a.Event)
+                .HasForeignKey(a => a.EventId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<EventAttendance>()
+       .HasIndex(ea => new { ea.EmployeeId, ea.EventId })
+       .IsUnique();
 
 
+            modelBuilder.Entity<EventAttendance>()
+                .HasOne(a => a.Employee)
+                .WithMany(e => e.EventAttendances)
+                .HasForeignKey(a => a.EmployeeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Optional: default values or enum conversions
+            modelBuilder.Entity<EventAttendance>()
+                .Property(a => a.Acknowledged)
+                .HasDefaultValue(false);
+
+            modelBuilder.Entity<EventAttendance>()
+                .Property(a => a.Attended)
+                .HasDefaultValue(false);
             // Email 
             modelBuilder.Entity<EmailMessage>()
                 .HasMany(e => e.Attributes)

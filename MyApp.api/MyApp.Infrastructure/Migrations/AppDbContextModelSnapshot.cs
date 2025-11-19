@@ -223,13 +223,16 @@ namespace MyApp.Infrastructure.Migrations
                     b.ToTable("EmailTemplateVersions");
                 });
 
-            modelBuilder.Entity("MyApp.Core.Entities.EmployeeEntity", b =>
+            modelBuilder.Entity("MyApp.Core.Entities.Employee", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Gender")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<int>("LeaveCount")
@@ -280,6 +283,59 @@ namespace MyApp.Infrastructure.Migrations
                     b.HasIndex("EmployeeId");
 
                     b.ToTable("EmployeeLeaves");
+                });
+
+            modelBuilder.Entity("MyApp.Core.Entities.Event", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Events");
+                });
+
+            modelBuilder.Entity("MyApp.Core.Entities.EventAttendance", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("Acknowledged")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("Attended")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("EventId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.HasIndex("EventId");
+
+                    b.ToTable("EventAttendances");
                 });
 
             modelBuilder.Entity("MyApp.Core.Entities.Manager", b =>
@@ -421,13 +477,32 @@ namespace MyApp.Infrastructure.Migrations
 
             modelBuilder.Entity("MyApp.Core.Entities.EmployeeLeaveEntity", b =>
                 {
-                    b.HasOne("MyApp.Core.Entities.EmployeeEntity", "Employee")
+                    b.HasOne("MyApp.Core.Entities.Employee", "Employee")
                         .WithMany("Leaves")
                         .HasForeignKey("EmployeeId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
                     b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("MyApp.Core.Entities.EventAttendance", b =>
+                {
+                    b.HasOne("MyApp.Core.Entities.Employee", "Employee")
+                        .WithMany("EventAttendances")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("MyApp.Core.Entities.Event", "Event")
+                        .WithMany("Attendances")
+                        .HasForeignKey("EventId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+
+                    b.Navigation("Event");
                 });
 
             modelBuilder.Entity("MyApp.Core.Entities.Manager", b =>
@@ -471,9 +546,16 @@ namespace MyApp.Infrastructure.Migrations
                     b.Navigation("Versions");
                 });
 
-            modelBuilder.Entity("MyApp.Core.Entities.EmployeeEntity", b =>
+            modelBuilder.Entity("MyApp.Core.Entities.Employee", b =>
                 {
+                    b.Navigation("EventAttendances");
+
                     b.Navigation("Leaves");
+                });
+
+            modelBuilder.Entity("MyApp.Core.Entities.Event", b =>
+                {
+                    b.Navigation("Attendances");
                 });
 
             modelBuilder.Entity("MyApp.Core.Entities.Sample", b =>

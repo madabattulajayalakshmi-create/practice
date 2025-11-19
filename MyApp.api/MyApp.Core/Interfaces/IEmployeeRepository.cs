@@ -10,17 +10,17 @@ namespace MyApp.Core.Interfaces
 {
     public interface IEmployeeRepository
     {
-        Task<IEnumerable<EmployeeEntity>> GetEmployees();
-         Task<EmployeeEntity> GetEmployeesById(Guid id);
-        Task<EmployeeEntity?> GetByStatusAsync(string status);
+        Task<IEnumerable<Employee>> GetEmployees();
+         Task<Employee> GetEmployeesById(Guid id);
+        Task<Employee?> GetByStatusAsync(string status);
 
-         Task<IEnumerable<EmployeeEntity>> GetEmployeesByPhone(string name);
+         Task<IEnumerable<Employee>> GetEmployeesByPhone(string name);
 
-        Task<EmployeeEntity> UpdateEmployeeStatusAsync(Guid employeeId, EmployeeStatus employeeStatus);
-        Task<EmployeeEntity> AddEmployeeAsync(EmployeeEntity entity);
-        Task<EmployeeEntity> UpdateEmployeeAsync(Guid employeeId, EmployeeEntity entity);
+        Task<Employee> UpdateEmployeeStatusAsync(Guid employeeId, EmployeeStatus employeeStatus);
+        Task<Employee> AddEmployeeAsync(Employee entity);
+        Task<Employee> UpdateEmployeeAsync(Guid employeeId, Employee entity);
         Task<bool> DeleteEmployeeAsync(Guid employeeId);
-        Task<EmployeeEntity?> GetByNameAsync(string name);
+        Task<Employee?> GetByNameAsync(string name);
     }
 
 

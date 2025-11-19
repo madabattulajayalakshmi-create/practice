@@ -1,10 +1,5 @@
 ﻿using MyApp.Core.Enums;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Text.Json.Serialization;
-using System.Threading.Tasks;
 
 namespace MyApp.Core.Entities
 {
@@ -13,7 +8,7 @@ namespace MyApp.Core.Entities
         public Guid Id { get; set; }
         public Guid EmployeeId { get; set; }
         [JsonIgnore]
-        public EmployeeEntity? Employee { get; set; }
+        public Employee? Employee { get; set; }
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }

@@ -9,6 +9,6 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Quiries.Employees
 {
-    public record GetAllEmployeesQuery() : IRequest<IEnumerable<EmployeeEntity>>;
+    public record GetAllEmployeesQuery() : IRequest<IEnumerable<Employee>>;
   
 }

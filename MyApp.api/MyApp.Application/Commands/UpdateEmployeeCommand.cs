@@ -9,12 +9,12 @@ using System.Threading.Tasks;
 
 namespace MyApp.Application.Commands
 {
-    public record UpdateEmployeeCommand(Guid EmployeeId, EmployeeEntity Employee)
-        : IRequest<EmployeeEntity>;
+    public record UpdateEmployeeCommand(Guid EmployeeId, Employee Employee)
+        : IRequest<Employee>;
     public class UpdateEmployeeCommandHandler(IEmployeeRepository employeeRepository)
-        : IRequestHandler<UpdateEmployeeCommand, EmployeeEntity>
+        : IRequestHandler<UpdateEmployeeCommand, Employee>
     {
-        public async Task<EmployeeEntity> Handle(UpdateEmployeeCommand request, CancellationToken cancellationToken)
+        public async Task<Employee> Handle(UpdateEmployeeCommand request, CancellationToken cancellationToken)
         {
             return await employeeRepository.UpdateEmployeeAsync(request.EmployeeId, request.Employee);
         }

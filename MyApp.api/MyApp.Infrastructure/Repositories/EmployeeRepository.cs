@@ -13,17 +13,17 @@ namespace MyApp.Infrastructure.Repositories
 {
     public class EmployeeRepository(AppDbContext dbContext) : IEmployeeRepository
     {
-        public async Task<IEnumerable<EmployeeEntity>> GetEmployees()
+        public async Task<IEnumerable<Employee>> GetEmployees()
         {
             return await dbContext.Employees.Include(e => e.Leaves) .ToListAsync();
         }
 
-        public async Task<EmployeeEntity> GetEmployeesById(Guid id)
+        public async Task<Employee> GetEmployeesById(Guid id)
         {
             return await dbContext.Employees.Include(e => e.Leaves) .FirstOrDefaultAsync(e => e.Id == id);
         }
 
-        public async Task<EmployeeEntity> AddEmployeeAsync(EmployeeEntity entity)
+        public async Task<Employee> AddEmployeeAsync(Employee entity)
         {
             entity.Id = Guid.NewGuid();
             dbContext.Employees.Add(entity);
@@ -32,7 +32,7 @@ namespace MyApp.Infrastructure.Repositories
 
         }
 
-        public async Task<EmployeeEntity> UpdateEmployeeAsync(Guid employeeId, EmployeeEntity entity)
+        public async Task<Employee> UpdateEmployeeAsync(Guid employeeId, Employee entity)
         {
             var employee = await dbContext.Employees.FirstOrDefaultAsync(x => x.Id == employeeId);
             if (employee is not null)
@@ -45,7 +45,7 @@ namespace MyApp.Infrastructure.Repositories
             return employee;
 
         }
-        public async Task<EmployeeEntity> UpdateEmployeeStatusAsync(Guid employeeId, EmployeeStatus EmployeeStatus)
+        public async Task<Employee> UpdateEmployeeStatusAsync(Guid employeeId, EmployeeStatus EmployeeStatus)
         {
             var employee = await dbContext.Employees.FirstOrDefaultAsync(x => x.Id == employeeId);
             if (employee is not null)
@@ -69,7 +69,7 @@ namespace MyApp.Infrastructure.Repositories
             return false; 
         }
 
-        public async Task<IEnumerable<EmployeeEntity>> GetEmployeesByName(string name)
+        public async Task<IEnumerable<Employee>> GetEmployeesByName(string name)
         {
             var employee = await dbContext.Employees.Where(e=> e.Name == name).ToListAsync();
             if (employee is not null) {
@@ -79,7 +79,7 @@ namespace MyApp.Infrastructure.Repositories
                     
         }
         
-        public async Task<IEnumerable<EmployeeEntity>> GetEmployeesByPhone(string phone)
+        public async Task<IEnumerable<Employee>> GetEmployeesByPhone(string phone)
         {
             var employee = await dbContext.Employees.Where(e => e.Phone == phone).ToListAsync();
             if (employee is not null)
@@ -89,13 +89,13 @@ namespace MyApp.Infrastructure.Repositories
             return employee;
         }
 
-        public async Task<EmployeeEntity?> GetByNameAsync(string name)
+        public async Task<Employee?> GetByNameAsync(string name)
         {
             return await dbContext.Employees
            .FirstOrDefaultAsync(e => e.Name == name);
 
         }
-        public async Task<EmployeeEntity?> GetByStatusAsync(string status)
+        public async Task<Employee?> GetByStatusAsync(string status)
         {
             if (!Enum.TryParse<EmployeeStatus>(status, true, out var parsedStatus))
             {
